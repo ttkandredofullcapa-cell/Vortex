@@ -4,8 +4,9 @@ const { Server } = require('socket.io');
 const crypto = require('crypto');
 
 const app = express();
-// VORTEX Keys: registrar antes do express.json para aceitar saves maiores.
-app.use(require('./vortex-keys')());
+// VORTEX Keys: registra as rotas /api/vx/* sem substituir o servidor multiplayer.
+const vortexKeys = require('./vortex-keys');
+app.use(vortexKeys());
 app.use(express.json());
 const server = http.createServer(app);
 const ALLOWED=(process.env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean); // ex.: https://meujogo.com (vazio = qualquer origem)
